@@ -29,6 +29,14 @@ from .common import register_legalize
 
 @register_legalize("relax.matmul")
 def _matmul(bb: BlockBuilder, call: Call) -> Expr:
+    target = bb.target
+    if target is not None and target.kind.name == "llvm" and target.features.has_sme:
+        from ...backend.cpu_generic.arm_sme import try_matmul
+
+        result = try_matmul(bb, call)
+        if result is not None:
+            return result
+
     def is_known_tensor_dtype(dtype) -> bool:
         raw_dtype = dtype.dtype
         return not (

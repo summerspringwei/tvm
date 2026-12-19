@@ -9,4 +9,4 @@
 	url = https://github.com/tlc-pack/libflash_attn
 [submodule "3rdparty/tvm-tirx"]
 	path = 3rdparty/tvm-tirx
-	url = https://github.com/apache/tvm-tirx.git
+	url = https://github.com/summerspringwei/tvm-tirx.git
